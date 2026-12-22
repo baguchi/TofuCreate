@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "fluid_stack",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "item": {
+        "id": "tofucraft:salt"
+      }
+    },
+    {
+      "amount": 1000,
+      "id": "tofucraft:bittern"
+    }
+  ]
+}

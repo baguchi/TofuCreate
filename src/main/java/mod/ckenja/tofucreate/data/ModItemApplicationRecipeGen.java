@@ -1,10 +1,8 @@
 package mod.ckenja.tofucreate.data;
 
-import baguchan.tofucraft.registry.TofuItems;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.foundation.data.recipe.ProcessingRecipeGen;
 import mod.ckenja.tofucreate.TofuCreate;
-import mod.ckenja.tofucreate.register.ModAllBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -18,9 +16,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 public class ModItemApplicationRecipeGen extends ProcessingRecipeGen {
-
-
-    GeneratedRecipe TOFU_METAL = woodCasing("tofu_metal", () -> TofuItems.TOFUMETAL.get(), () -> ModAllBlocks.TOFU_METAL_CASING.asItem());
 
     protected GeneratedRecipe woodCasing(String type, Supplier<ItemLike> ingredient, Supplier<ItemLike> output) {
         return woodCasingIngredient(type, () -> Ingredient.of(ingredient.get()), output);

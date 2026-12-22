@@ -3,13 +3,16 @@ package mod.ckenja.tofucreate.data;
 import baguchan.tofucraft.registry.TofuFluids;
 import baguchan.tofucraft.registry.TofuItems;
 import com.simibubi.create.AllRecipeTypes;
+import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.foundation.data.recipe.ProcessingRecipeGen;
 import mod.ckenja.tofucreate.TofuCreate;
 import mod.ckenja.tofucreate.register.ModAllFluids;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluids;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -128,7 +131,12 @@ public class ModMixingRecipeGen extends ProcessingRecipeGen {
             EXTRA_SOYMILK_TEA = create(ResourceLocation.fromNamespaceAndPath(TofuCreate.MODID, "extra_soymilk_tea"), b -> b
                     .require(TofuFluids.SOYMILK.get(), 1000)
                     .require(com.simibubi.create.AllFluids.TEA.get(), 250)
-                    .output(ModAllFluids.SOYMILK_TEA.get(), 1250));
+                    .output(ModAllFluids.SOYMILK_TEA.get(), 1250)),
+            BITTERN = create(ResourceLocation.fromNamespaceAndPath(TofuCreate.MODID, "bittern"), b -> b
+                    .require(Fluids.WATER, 1000)
+                    .requiresHeat(HeatCondition.HEATED)
+                    .output(TofuFluids.BITTERN.get(), 1000)
+                    .output(new ItemStack(TofuItems.SALT, 2)));
 
 
     public ModMixingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
